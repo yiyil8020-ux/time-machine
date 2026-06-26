@@ -1,0 +1,150 @@
+/* components.css - Additional component styles */
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.pagination button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.pagination button:hover {
+  background: var(--bg-secondary);
+}
+
+.pagination button.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+/* Calendar mood display */
+.cal-day-mood {
+  font-size: 1rem;
+  margin-top: 0.25rem;
+}
+
+/* Editor preview */
+.editor-preview {
+  padding: 1.5rem;
+  min-height: 200px;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+}
+
+.editor-preview h1, .editor-preview h2, .editor-preview h3 {
+  margin: 1rem 0 0.5rem;
+}
+
+.editor-preview p {
+  margin-bottom: 0.5rem;
+}
+
+.editor-preview ul, .editor-preview ol {
+  margin-left: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.editor-preview strong {
+  font-weight: 700;
+}
+
+.editor-preview em {
+  font-style: italic;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 1000;
+  }
+  
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  
+  .main-content {
+    margin-left: 0;
+  }
+  
+  .top-bar {
+    padding: 0.75rem 1rem;
+  }
+  
+  .content-page {
+    padding: 1rem;
+  }
+  
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .auth-container {
+    flex-direction: column;
+  }
+  
+  .auth-visual {
+    min-height: 30vh;
+  }
+  
+  .editor-meta {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .editor-meta input {
+    width: 100%;
+  }
+  
+  .calendar-grid {
+    gap: 0.25rem;
+  }
+  
+  .cal-day {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-title {
+    font-size: 2rem;
+  }
+  
+  .auth-form h2 {
+    font-size: 1.4rem;
+  }
+  
+  .btn-primary {
+    padding: 0.6rem 1rem;
+  }
+  
+  .diary-card {
+    padding: 1rem;
+  }
+  
+  .source-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .source-actions {
+    width: 100%;
+  }
+  
+  .source-actions .btn-sm {
+    flex: 1;
+  }
+}

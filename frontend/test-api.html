@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>API Test</title>
+</head>
+<body>
+  <h1>API Connection Test</h1>
+  <div id="result"></div>
+  
+  <script>
+    const API_BASE = 'http://localhost:3000/api';
+    
+    async function testLogin() {
+      const resultDiv = document.getElementById('result');
+      resultDiv.innerHTML = 'Testing...';
+      
+      try {
+        const response = await fetch(`${API_BASE}/auth/login`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            email: 'test@example.com',
+            password: 'TestPass123!'
+          })
+        });
+        
+        const contentType = response.headers.get('content-type');
+        resultDiv.innerHTML += `<br>Content-Type: ${contentType}`;
+        
+        if (!contentType || !contentType.includes('application/json')) {
+          const text = await response.text();
+          resultDiv.innerHTML += `<br>Non-JSON response: ${text.substring(0, 200)}`;
+          return;
+        }
+        
+        const data = await response.json();
+        resultDiv.innerHTML += `<br>Response: ${JSON.stringify(data, null, 2)}`;
+        
+        if (data.success) {
+          resultDiv.innerHTML += '<br>✅ Login successful!';
+        } else {
+          resultDiv.innerHTML += `<br>❌ Login failed: ${data.message}`;
+        }
+      } catch (error) {
+        resultDiv.innerHTML += `<br>Error: ${error.message}`;
+      }
+    }
+    
+    testLogin();
+  </script>
+</body>
+</html>

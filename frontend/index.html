@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>个人时光机 | Time Machine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <!-- 登录/注册页面 -->
+  <div id="auth-page" class="page active">
+    <div class="auth-container">
+      <div class="auth-visual">
+        <div class="time-spiral">
+          <div class="spiral-ring ring-1"></div>
+          <div class="spiral-ring ring-2"></div>
+          <div class="spiral-ring ring-3"></div>
+          <div class="spiral-core">⏰</div>
+        </div>
+        <h1 class="auth-title">个人时光机</h1>
+        <p class="auth-subtitle">记录每一天，回忆每一刻</p>
+      </div>
+      <div class="auth-forms">
+        <form id="login-form" class="auth-form active">
+          <h2>欢迎回来</h2>
+          <div class="form-group">
+            <label for="login-email">邮箱</label>
+            <input type="email" id="login-email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="login-password">密码</label>
+            <input type="password" id="login-password" placeholder="输入密码" required>
+          </div>
+          <button type="submit" class="btn-primary">登录</button>
+          <p class="auth-switch">还没有账号？<a href="#" id="show-register">立即注册</a></p>
+        </form>
+        <form id="register-form" class="auth-form">
+          <h2>创建账号</h2>
+          <div class="form-group">
+            <label for="reg-username">用户名</label>
+            <input type="text" id="reg-username" placeholder="你的名字" required minlength="3">
+          </div>
+          <div class="form-group">
+            <label for="reg-email">邮箱</label>
+            <input type="email" id="reg-email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="reg-password">密码</label>
+            <input type="password" id="reg-password" placeholder="至少8位" required minlength="8">
+          </div>
+          <div class="form-group">
+            <label for="reg-confirm">确认密码</label>
+            <input type="password" id="reg-confirm" placeholder="再次输入密码" required>
+          </div>
+          <button type="submit" class="btn-primary">注册</button>
+          <p class="auth-switch">已有账号？<a href="#" id="show-login">去登录</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主应用页面 -->
+  <div id="app-page" class="page">
+    <nav id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">⏰</span>
+          <span class="logo-text">时光机</span>
+        </div>
+      </div>
+      <div class="sidebar-nav">
+        <a href="#" class="nav-item active" data-page="dashboard">
+          <span>📊</span><span>仪表盘</span>
+        </a>
+        <a href="#" class="nav-item" data-page="diaries">
+          <span>📝</span><span>日记列表</span>
+        </a>
+        <a href="#" class="nav-item" data-page="calendar">
+          <span>📅</span><span>日历视图</span>
+        </a>
+        <a href="#" class="nav-item" data-page="sources">
+          <span>🔗</span><span>数据源</span>
+        </a>
+        <a href="#" class="nav-item" data-page="stats">
+          <span>📈</span><span>统计</span>
+        </a>
+        <a href="#" class="nav-item" data-page="settings">
+          <span>⚙️</span><span>设置</span>
+        </a>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar" id="user-avatar">U</div>
+          <div class="user-details">
+            <span class="user-name" id="user-name">用户</span>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn-icon" title="退出登录">🚪</button>
+      </div>
+    </nav>
+
+    <main id="main-content" class="main-content">
+      <header class="top-bar">
+        <div class="page-title">
+          <h1 id="current-page-title">仪表盘</h1>
+          <span class="date-display" id="current-date"></span>
+        </div>
+        <div class="top-actions">
+          <button class="btn-primary btn-sm" id="new-diary-btn">+ 写日记</button>
+        </div>
+      </header>
+
+      <!-- 仪表盘页面 -->
+      <div id="page-dashboard" class="content-page active">
+        <div class="dashboard-grid">
+          <div class="card card-today">
+            <div class="card-header">
+              <h3>📅 今日</h3>
+              <span class="badge" id="today-status">暂无日记</span>
+            </div>
+            <div class="card-body" id="today-content">
+              <p class="empty-state">今天还没有日记</p>
+              <button class="btn-primary" id="generate-today-btn">生成今日日记</button>
+            </div>
+          </div>
+          <div class="card card-stats">
+            <div class="card-header"><h3>📊 概览</h3></div>
+            <div class="card-body">
+              <div class="stats-grid">
+                <div class="stat-item">
+                  <span class="stat-number" id="stat-diaries">0</span>
+                  <span class="stat-label">日记</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-number" id="stat-streak">0</span>
+                  <span class="stat-label">连续天数</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-number" id="stat-sources">0</span>
+                  <span class="stat-label">数据源</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-number" id="stat-tags">0</span>
+                  <span class="stat-label">标签</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card card-recent">
+            <div class="card-header"><h3>📖 最近日记</h3></div>
+            <div class="card-body" id="recent-diaries">
+              <p class="empty-state">暂无日记</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 日记列表页面 -->
+      <div id="page-diaries" class="content-page">
+        <div class="diaries-header">
+          <div class="search-box">
+            <input type="text" id="diary-search" placeholder="搜索日记...">
+          </div>
+          <div class="filter-group">
+            <select id="diary-sort">
+              <option value="date-desc">最新优先</option>
+              <option value="date-asc">最早优先</option>
+            </select>
+          </div>
+        </div>
+        <div id="diaries-list" class="diaries-list">
+          <p class="empty-state">暂无日记，点击"写日记"开始记录</p>
+        </div>
+        <div id="diaries-pagination" class="pagination"></div>
+      </div>
+
+      <!-- 日历页面 -->
+      <div id="page-calendar" class="content-page">
+        <div class="calendar-header">
+          <button id="cal-prev" class="btn-icon">◀</button>
+          <h3 id="cal-month-year"></h3>
+          <button id="cal-next" class="btn-icon">▶</button>
+        </div>
+        <div id="calendar-grid" class="calendar-grid"></div>
+        <div id="cal-day-detail" class="cal-day-detail"></div>
+      </div>
+
+      <!-- 日记编辑器页面 -->
+      <div id="page-editor" class="content-page">
+        <div class="editor-container">
+          <div class="editor-header">
+            <input type="text" id="editor-title" placeholder="日记标题...">
+            <div class="editor-meta">
+              <input type="date" id="editor-date">
+              <div class="mood-selector" id="mood-selector">
+                <span class="mood-btn" data-mood="1">😞</span>
+                <span class="mood-btn" data-mood="2">😐</span>
+                <span class="mood-btn" data-mood="3">🙂</span>
+                <span class="mood-btn" data-mood="4">😊</span>
+                <span class="mood-btn" data-mood="5">😄</span>
+              </div>
+              <input type="text" id="editor-weather" placeholder="天气">
+              <input type="text" id="editor-location" placeholder="地点">
+            </div>
+          </div>
+          <div class="editor-body">
+            <div class="editor-toolbar">
+              <button class="toolbar-btn" data-action="bold" title="加粗">B</button>
+              <button class="toolbar-btn" data-action="italic" title="斜体">I</button>
+              <button class="toolbar-btn" data-action="heading" title="标题">H</button>
+              <button class="toolbar-btn" data-action="list" title="列表">☰</button>
+              <button class="toolbar-btn" data-action="link" title="链接">🔗</button>
+              <button class="toolbar-btn" data-action="voice" title="语音录入">🎤</button>
+            </div>
+            <textarea id="editor-content" placeholder="写下今天的经历..."></textarea>
+            <div id="editor-preview" class="editor-preview"></div>
+          </div>
+          <div class="editor-footer">
+            <div class="tag-picker" id="tag-picker"></div>
+            <div class="editor-actions">
+              <button class="btn-secondary" id="editor-cancel">取消</button>
+              <button class="btn-primary" id="editor-save">保存日记</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 数据源页面 -->
+      <div id="page-sources" class="content-page">
+        <div class="sources-header">
+          <h3>数据源管理</h3>
+          <button class="btn-primary" id="add-source-btn">+ 添加数据源</button>
+        </div>
+        <div id="sources-list" class="sources-list"></div>
+      </div>
+
+      <!-- 统计页面 -->
+      <div id="page-stats" class="content-page">
+        <div class="stats-overview">
+          <div class="card">
+            <h3>心情趋势</h3>
+            <div id="mood-chart" class="chart-container"></div>
+          </div>
+          <div class="card">
+            <h3>词云</h3>
+            <div id="word-cloud" class="word-cloud-container"></div>
+          </div>
+          <div class="card">
+            <h3>月度报告</h3>
+            <div id="monthly-report"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 设置页面 -->
+      <div id="page-settings" class="content-page">
+        <div class="settings-container">
+          <div class="card">
+            <h3>个人信息</h3>
+            <form id="settings-form">
+              <div class="form-group">
+                <label>用户名</label>
+                <input type="text" id="settings-username">
+              </div>
+              <div class="form-group">
+                <label>邮箱</label>
+                <input type="email" id="settings-email">
+              </div>
+              <div class="form-group">
+                <label>时区</label>
+                <select id="settings-timezone">
+                  <option value="Asia/Shanghai">亚洲/上海</option>
+                  <option value="Asia/Tokyo">亚洲/东京</option>
+                  <option value="America/New_York">美国/纽约</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-primary">保存设置</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3>修改密码</h3>
+            <form id="password-form">
+              <div class="form-group">
+                <label>当前密码</label>
+                <input type="password" id="current-password">
+              </div>
+              <div class="form-group">
+                <label>新密码</label>
+                <input type="password" id="new-password">
+              </div>
+              <div class="form-group">
+                <label>确认新密码</label>
+                <input type="password" id="confirm-password">
+              </div>
+              <button type="submit" class="btn-primary">修改密码</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 模态框 -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title"></h3>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast通知 -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="js/utils.js?t=1716835200"></script>
+  <script src="js/api.js?t=1716835200"></script>
+  <script src="js/auth.js?t=1716835200"></script>
+  <script src="js/diary.js?t=1716835200"></script>
+  <script src="js/calendar.js?t=1716835200"></script>
+  <script src="js/stats.js?t=1716835200"></script>
+  <script src="js/editor.js?t=1716835200"></script>
+  <script src="js/voice.js?t=1716835200"></script>
+  <script src="js/app.js?t=1716835200"></script>
+</body>
+</html>
